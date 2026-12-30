@@ -39,7 +39,7 @@ object GameWorldRenderer {
     setShadowLayer(1.5f, 1f, 1f, android.graphics.Color.BLACK)
   }
 
-  fun DrawScope.render(sim: GameSimulation, scanlinesEnabled: Boolean) {
+  fun DrawScope.render(sim: GameSimulation, scanlinesEnabled: Boolean, ironHarborBackdrop: ImageBitmap) {
     val scale = size.height / VIRTUAL_HEIGHT
     val vw = size.width / scale
     sim.viewportWidth = vw
@@ -55,7 +55,11 @@ object GameWorldRenderer {
       scale(scale, scale, pivot = Offset.Zero)
       translate(shakeX, shakeY)
     }) {
-      drawParallaxBackground(sim, vw)
+      if (sim.missionConfig.number == 1) {
+        drawIronHarborBackdrop(sim, vw, ironHarborBackdrop)
+      } else {
+        drawParallaxBackground(sim, vw)
+      }
       drawTerrainAndPlatforms(sim, vw)
       drawPropsAndAllies(sim)
       drawPickups(sim)
@@ -68,6 +72,24 @@ object GameWorldRenderer {
 
     if (scanlinesEnabled) {
       drawCrtScanlines()
+    }
+  }
+
+  // A mirrored, repeating panorama moves slowly behind the playable dock.
+  private fun DrawScope.drawIronHarborBackdrop(sim: GameSimulation, vw: Float, backdrop: ImageBitmap) {
+    val tileWidth = backdrop.width.toFloat()
+    val shift = (sim.cameraX * 0.18f) % tileWidth
+    var x = -shift - tileWidth
+    while (x < vw + 16f) {
+      drawImage(
+        image = backdrop,
+        srcOffset = IntOffset.Zero,
+        srcSize = IntSize(backdrop.width, backdrop.height),
+        dstOffset = IntOffset(x.toInt(), 0),
+        dstSize = IntSize(backdrop.width, backdrop.height),
+        filterQuality = FilterQuality.None,
+      )
+      x += tileWidth
     }
   }
 

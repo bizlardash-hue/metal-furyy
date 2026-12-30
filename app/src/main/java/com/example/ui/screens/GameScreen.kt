@@ -54,6 +54,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -103,6 +105,8 @@ fun GameScreen(
   onExitToTitle: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  // Decode the level-one backdrop once, outside the draw loop.
+  val ironHarborBackdrop = ImageBitmap.imageResource(R.drawable.iron_harbor)
   val touchBridge = remember { TouchInputBridge() }
   val pressedKeys = remember { mutableSetOf<Key>() }
   val focusRequester = remember { FocusRequester() }
@@ -224,7 +228,7 @@ fun GameScreen(
     Canvas(modifier = Modifier.fillMaxSize()) {
       @Suppress("UNUSED_EXPRESSION")
       frameTick
-      render(simulation, scanlinesEnabled = settings.scanlinesEnabled)
+      render(simulation, scanlinesEnabled = settings.scanlinesEnabled, ironHarborBackdrop = ironHarborBackdrop)
     }
 
     if (hud.phase == GamePhase.PLAYING || hud.phase == GamePhase.BOSS_WARNING) {
