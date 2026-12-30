@@ -83,7 +83,10 @@ object GameWorldRenderer {
     while (x < vw + 16f) {
       drawImage(
         image = backdrop,
-        topLeft = Offset(x, 0f),
+        srcOffset = IntOffset.Zero,
+        srcSize = IntSize(backdrop.width, backdrop.height),
+        dstOffset = IntOffset(x.toInt(), 0),
+        dstSize = IntSize(backdrop.width, backdrop.height),
         filterQuality = FilterQuality.None,
       )
       x += tileWidth
