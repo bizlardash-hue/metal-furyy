@@ -1,0 +1,6 @@
+{
+  "name": "Slug Fury",
+  "description": "Retro 2D pixel-art side-scrolling run-and-gun arcade action game with smooth multi-touch controls, heavy weapons, rideable SV-01 tank, and multi-stage boss battles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

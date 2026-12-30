@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Slug Fury</string>
+    <string name="cd_title_hero">Retro sunset harbor pixel art scene with armored tank and soldier</string>
+    <string name="cd_pause">Pause Mission</string>
+    <string name="cd_audio_toggle">Toggle Sound Effects</string>
+    <string name="cd_voice_toggle">Toggle Horror Voice-Over</string>
+    <string name="cd_crt_toggle">Toggle Retro Scanlines</string>
+    <string name="cd_jump">Jump</string>
+    <string name="cd_fire">Fire Weapon</string>
+    <string name="cd_grenade">Throw Grenade</string>
+    <string name="cd_eject">Eject from Tank</string>
+</resources>
